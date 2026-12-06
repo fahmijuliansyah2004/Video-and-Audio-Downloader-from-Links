@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F4EEE3">
+<title>SakuKlip – Pengunduh Video dan Audio dari Tautan</title>
+<meta name="description" content="Tempel tautan, pilih MP4 atau MP3, lalu simpan ke perangkat. Tanpa instal aplikasi.">
+<style>
+:root{--krem:#F4EEE3;--hitam:#14100D;--merah:#E5322D;--merah-gelap:#FF4B3E;--tan:#E8D5B8;--kartu-terang:rgba(20,16,13,.10);--kartu-gelap:rgba(244,238,227,.10)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--krem);color:var(--hitam);font:17px/1.65 Georgia,"Iowan Old Style","Palatino Linotype",serif;overflow-x:hidden}
+h1,h2,h3,.merek,nav,label,.tombol,summary,.meta,.bantu,#status,.varian strong{font-family:"Helvetica Neue",Arial,system-ui,sans-serif}
+.pita{padding:56px max(20px,calc((100% - 720px)/2))}
+.terang{background:var(--krem);color:var(--hitam);--aksen:var(--merah);--kartu:var(--kartu-terang)}
+.gelap{background:var(--hitam);color:var(--krem);--aksen:var(--merah-gelap);--kartu:var(--kartu-gelap)}
+.klimaks{background:var(--merah);color:var(--hitam);--aksen:var(--krem)}
+.aksen{color:var(--aksen)}
+.atas{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding:18px max(20px,calc((100% - 720px)/2)) 6px;background:var(--krem)}
+.merek{font-weight:800;font-size:1.3rem;letter-spacing:-.02em;color:var(--hitam);text-decoration:none}
+.merek::after{content:".";color:var(--merah)}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.95rem}
+nav a{color:var(--hitam);opacity:.7;text-decoration:none;padding:6px 2px}
+nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.05;margin:12px 0 28px;letter-spacing:-.035em;font-weight:800}
+h2{font-size:1.5rem;margin:0 0 18px;letter-spacing:-.02em}
+h3{font-size:1rem;margin:20px 0 6px;opacity:.7}
+.lead{font-size:1.1rem;max-width:34em;margin:0 0 24px;opacity:.85}
+label{display:block;font-weight:700;margin-bottom:8px;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
+.baris{display:flex;flex-wrap:wrap;gap:8px}
+input{flex:1 1 260px;min-width:0;font:inherit;font-family:"Helvetica Neue",Arial,system-ui,sans-serif;color:var(--hitam);background:#fff9ef;border:2px solid var(--hitam);border-radius:4px;padding:14px 16px}
+input::placeholder{color:rgba(20,16,13,.55)}
+:is(input,button,a,summary):focus-visible{outline:3px solid var(--aksen,var(--merah));outline-offset:3px}
+.tombol{font:inherit;font-family:"Helvetica Neue",Arial,system-ui,sans-serif;font-weight:700;cursor:pointer;border:2px solid currentColor;background:transparent;color:inherit;border-radius:4px;padding:13px 20px;text-decoration:none;display:inline-block;text-align:center}
+.tombol:hover{background:var(--kartu)}
+.tombol.utama{background:var(--hitam);border-color:var(--hitam);color:var(--krem)}
+.tombol.utama:hover{background:#2b231d}
+.tombol:disabled{opacity:.6;cursor:progress}
+.tautan{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-decoration-color:var(--aksen);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+.bantu,.meta{font-size:.9rem;opacity:.75}
+#status{min-height:1.6em;margin:14px 0 0;font-weight:700}
+#status[data-jenis=gagal]{color:var(--merah)}
+#status[data-jenis=ok]::before{content:"\2191  ";color:var(--merah)}
+.kartu{background:var(--kartu);border-radius:6px;padding:18px;margin-top:16px}
+.kepala{display:flex;gap:16px;align-items:center}
+.kepala img,.tanpa-gambar{width:136px;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:var(--tan);flex:none}
+.kepala h2{margin:0 0 2px;font-size:1.15rem}.kepala p{margin:0}
+.varian{list-style:none;margin:0;padding:0}
+.varian li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(20,16,13,.18)}
+.langkah{list-style:none;counter-reset:l;padding:0;margin:0}
+.langkah li{counter-increment:l;display:grid;grid-template-columns:3.2rem 1fr;align-items:baseline;padding:14px 0;border-top:1px solid rgba(244,238,227,.2)}
+.langkah li::before{content:counter(l,decimal-leading-zero);font:800 1.6rem/1 "Helvetica Neue",Arial,sans-serif;color:var(--aksen);letter-spacing:-.03em}
+.platform{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.platform li{display:flex;flex-direction:column;border-radius:6px;padding:14px 16px;background:var(--kartu)}
+.platform b{font-family:"Helvetica Neue",Arial,sans-serif}
+details{border-top:1px solid rgba(244,238,227,.2);padding:14px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0;opacity:.85}
+.klimaks h2{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 10px}
+.klimaks p{margin:0;max-width:32em}
+.bawah{padding:28px max(20px,calc((100% - 720px)/2)) 36px;background:var(--hitam);color:var(--krem);font-family:"Helvetica Neue",Arial,sans-serif;font-size:.85rem}
+.bawah p{margin:0;opacity:.7}
+.lewati{position:absolute;left:-999px}.lewati:focus{left:8px;top:8px;background:var(--krem);color:var(--hitam);padding:8px;z-index:9}
+@media (max-width:480px){.pita{padding-top:40px;padding-bottom:40px}.kepala{flex-direction:column;align-items:flex-start}.kepala img,.tanpa-gambar{width:100%}.varian li{grid-template-columns:1fr auto}.varian .meta{display:none}.tombol,.baris input{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<a class="lewati" href="#utama">Langsung ke konten</a>
+<header class="atas">
+  <a class="merek" href="./">SakuKlip</a>
+  <nav aria-label="Platform"><a href="#platform">YouTube</a><a href="#platform">TikTok</a><a href="#platform">Instagram</a><a href="#platform">Facebook</a></nav>
+</header>
+<main id="utama">
+  <section class="pita terang">
+    <h1>Unduh <span class="aksen">video</span> dan audio dari tautan.</h1>
+    <p class="lead">Tempel tautan, pilih MP4 atau MP3, lalu simpan ke perangkat Anda. Tanpa instal aplikasi.</p>
+    <form id="form" novalidate>
+      <label for="url">Tautan video atau audio</label>
+      <div class="baris">
+        <input id="url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Tempel tautan di sini">
+        <button type="button" id="tempel" class="tombol">Tempel</button>
+        <button type="submit" id="periksa" class="tombol utama">Periksa tautan</button>
+      </div>
+      <p class="bantu">Belum punya tautan? <button type="button" id="contoh" class="tautan">Pakai tautan contoh</button></p>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="hasil" hidden></div>
+  </section>
+
+  <section class="pita gelap">
+    <h2>Cara menyimpan</h2>
+    <ol class="langkah">
+      <li><span>Salin tautan dari aplikasi atau browser.</span></li>
+      <li><span>Tempel di kolom di atas, lalu pilih <strong>Periksa tautan</strong>.</span></li>
+      <li><span>Pilih MP4, MP3, atau gambar yang tersedia, lalu pilih <strong>Unduh</strong>.</span></li>
+    </ol>
+  </section>
+
+  <section class="pita terang" id="platform">
+    <h2>Platform</h2>
+    <ul id="daftar-platform" class="platform"></ul>
+  </section>
+
+  <section class="pita gelap">
+    <h2>Pertanyaan umum</h2>
+    <details><summary>Kenapa tombol Unduh tidak muncul?</summary><p>Tombol hanya muncul untuk file yang benar-benar tersedia. Periksa tautan, lalu coba lagi. Jika tetap gagal, sumbernya mungkin belum didukung.</p></details>
+    <details><summary>Ke mana file tersimpan?</summary><p>Browser menyimpannya di folder unduhan. Di ponsel, cek aplikasi File atau Galeri.</p></details>
+    <details><summary>Tombol Tempel tidak berfungsi.</summary><p>Browser mungkin menolak akses papan klip. Tempel manual dengan Ctrl+V, atau tekan lama di kolom tautan.</p></details>
+    <details><summary>Boleh mengunduh konten siapa saja?</summary><p>Unduh hanya konten milik Anda, berlisensi terbuka, atau yang pemiliknya mengizinkan.</p></details>
+  </section>
+
+  <section class="pita klimaks">
+    <h2>Satu tautan. Satu <span class="aksen">klik</span>.</h2>
+    <p>Hanya konten milik Anda, berlisensi terbuka, atau yang diizinkan pemiliknya.</p>
+  </section>
+</main>
+<footer class="bawah"><p>© SakuKlip. Nama dan klip contoh ini hanya identitas contoh.</p></footer>
+
+<script>
+// ===== DATA: ubah di sini =====
+const PLATFORMS = [
+  { nama: 'YouTube',   host: ['youtube.com', 'youtu.be'],  aktif: false },
+  { nama: 'TikTok',    host: ['tiktok.com'],               aktif: false },
+  { nama: 'Instagram', host: ['instagram.com'],            aktif: false },
+  { nama: 'Facebook',  host: ['facebook.com', 'fb.watch'], aktif: false },
+];
+// Tiap sumber: satu permalink + daftar file. Letakkan file di folder media/.
+const SOURCES = [{
+  permalink: 'https://sakuklip.example/klip/matahari-pagi',
+  judul: 'Matahari Pagi (klip contoh)',
+  sumber: 'Klip orisinal SakuKlip',
+  thumbnail: 'media/klip-thumb.jpg',
+  durasi: 3,
+  varian: [
+    { type: 'video',  format: 'MP4', label: '360p',     href: 'media/klip-360.mp4',   mime: 'video/mp4',  nama: 'matahari-pagi-360p.mp4' },
+    { type: 'video',  format: 'MP4', label: '180p',     href: 'media/klip-180.mp4',   mime: 'video/mp4',  nama: 'matahari-pagi-180p.mp4' },
+    { type: 'audio',  format: 'MP3', label: '128 kbps', href: 'media/klip.mp3',       mime: 'audio/mpeg', nama: 'matahari-pagi.mp3' },
+    { type: 'gambar', format: 'JPG', label: '640×360',  href: 'media/klip-thumb.jpg', mime: 'image/jpeg', nama: 'matahari-pagi.jpg' },
+  ],
+}];
+
+// ===== LOGIKA =====
+class ResolveError extends Error {}
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...anak) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) (k === 'class' ? (n.className = v) : k in n ? (n[k] = v) : n.setAttribute(k, v));
+  n.append(...anak);
+  return n;
+};
+const kanonik = (u) => u.origin + u.pathname.replace(/\/+$/, '');
+const abs = (href) => new URL(href, document.baseURI).href;
+const ukuran = (b) => (b == null ? null : b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1).replace('.', ',')} MB`);
+const durasi = (d) => (d == null ? null : `${Math.floor(d / 60)}:${String(Math.round(d % 60)).padStart(2, '0')}`);
+const GRUP = { video: 'Video', audio: 'Audio', gambar: 'Gambar' };
+
+function fileLangsung(url) {
+  const m = url.pathname.match(/\/media\/([\w.-]+\.(mp4|mp3|jpg))$/i);
+  if (!m) return null;
+  const ext = m[2].toLowerCase();
+  const type = ext === 'mp4' ? 'video' : ext === 'mp3' ? 'audio' : 'gambar';
+  const mime = { mp4: 'video/mp4', mp3: 'audio/mpeg', jpg: 'image/jpeg' }[ext];
+  return { judul: m[1], sumber: 'File di situs ini', thumbnail: null, durasi: null,
+           varian: [{ type, format: ext.toUpperCase(), label: 'Asli', href: url.href, mime, nama: m[1] }] };
+}
+
+async function periksa(v, sinyal, sinyalPengguna) {
+  try {
+    const res = await fetch(abs(v.href), { method: 'HEAD', signal: sinyal });
+    const tipe = (res.headers.get('content-type') || '').split(';')[0];
+    if (!res.ok || tipe !== v.mime) return null;
+    return { ...v, href: abs(v.href), ukuran: Number(res.headers.get('content-length')) || null };
+  } catch (e) {
+    if (sinyalPengguna?.aborted) throw e;
+    return null;
+  }
+}
+
+async function resolveLink(teks, { signal } = {}) {
+  const mentah = (teks || '').trim();
+  if (!mentah) throw new ResolveError('Tempel tautan terlebih dahulu.');
+  let url;
+  try { url = new URL(mentah); } catch { throw new ResolveError('Tautan tidak valid. Pastikan diawali https://'); }
+  if (!/^https?:$/.test(url.protocol)) throw new ResolveError('Hanya tautan http atau https yang didukung.');
+  let sumber = SOURCES.find((s) => kanonik(new URL(s.permalink)) === kanonik(url)) || null;
+  if (!sumber && url.origin === location.origin) sumber = fileLangsung(url);
+  if (!sumber) {
+    const p = PLATFORMS.find((p) => p.host.some((h) => url.hostname === h || url.hostname.endsWith('.' + h)));
+    if (p) throw new ResolveError(`Sumber ${p.nama} belum tersambung di situs ini.`);
+    throw new ResolveError('Sumber tautan ini tidak dikenali.');
+  }
+  const batas = AbortSignal.timeout(8000);
+  const gabung = signal ? AbortSignal.any([signal, batas]) : batas;
+  const items = (await Promise.all(sumber.varian.map((v) => periksa(v, gabung, signal)))).filter(Boolean);
+  if (!items.length) throw new ResolveError('File untuk tautan ini sedang tidak tersedia. Coba lagi sebentar lagi.');
+  return { judul: sumber.judul, sumber: sumber.sumber, thumbnail: sumber.thumbnail ? abs(sumber.thumbnail) : null, durasi: sumber.durasi, items };
+}
+
+// ===== ANTARMUKA =====
+const form = $('#form'), input = $('#url'), status = $('#status'), hasil = $('#hasil');
+const btnPeriksa = $('#periksa'), btnTempel = $('#tempel');
+let kontrol = null, nomor = 0;
+
+function setStatus(teks, jenis = '') { status.textContent = teks; status.dataset.jenis = jenis; }
+function bersihkan() { hasil.hidden = true; hasil.replaceChildren(); }
+function sibuk(b) { btnPeriksa.disabled = b; btnPeriksa.textContent = b ? 'Memeriksa…' : 'Periksa tautan'; form.setAttribute('aria-busy', String(b)); }
+
+function tampilkan(d) {
+  const kepala = el('div', { class: 'kepala' },
+    d.thumbnail ? el('img', { src: d.thumbnail, alt: '', loading: 'lazy' }) : el('div', { class: 'tanpa-gambar' }),
+    el('div', {}, el('h2', { textContent: d.judul }),
+      el('p', { class: 'meta', textContent: [d.sumber, durasi(d.durasi)].filter(Boolean).join(' · ') })));
+  const kartu = el('article', { class: 'kartu' }, kepala);
+  for (const [jenis, judul] of Object.entries(GRUP)) {
+    const daftar = d.items.filter((i) => i.type === jenis);
+    if (!daftar.length) continue;
+    const ul = el('ul', { class: 'varian' });
+    for (const i of daftar) {
+      const nama = `${i.format} · ${i.label}`;
+      ul.append(el('li', {},
+        el('span', { textContent: nama }),
+        el('span', { class: 'meta', textContent: ukuran(i.ukuran) || '' }),
+        el('a', { class: 'tombol utama', href: i.href, download: i.nama, textContent: `Unduh ${nama}` })));
+    }
+    kartu.append(el('h3', { textContent: judul }), ul);
+  }
+  hasil.replaceChildren(kartu);
+  hasil.hidden = false;
+}
+
+input.addEventListener('input', () => { kontrol?.abort(); kontrol = null; nomor++; sibuk(false); bersihkan(); setStatus(''); });
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  kontrol?.abort();
+  kontrol = new AbortController();
+  const saya = ++nomor;
+  bersihkan(); setStatus('Memeriksa tautan…'); sibuk(true);
+  try {
+    const data = await resolveLink(input.value, { signal: kontrol.signal });
+    if (saya !== nomor) return;
+    tampilkan(data);
+    setStatus(`Ditemukan ${data.items.length} file.`, 'ok');
+  } catch (err) {
+    if (saya !== nomor || err.name === 'AbortError') return;
+    bersihkan(); setStatus(err.message || 'Terjadi kesalahan. Coba lagi.', 'gagal');
+  } finally {
+    if (saya === nomor) sibuk(false);
+  }
+});
+
+btnTempel.addEventListener('click', async () => {
+  try {
+    const t = (await navigator.clipboard.readText()).trim();
+    if (!t) { setStatus('Papan klip kosong. Salin tautan lebih dulu.', 'gagal'); return; }
+    input.value = t; input.dispatchEvent(new Event('input'));
+    form.requestSubmit();
+  } catch {
+    setStatus('Izin papan klip ditolak. Tempel manual dengan Ctrl+V, atau tekan lama di kolom tautan.', 'gagal');
+    input.focus();
+  }
+});
+
+$('#contoh').addEventListener('click', () => {
+  input.value = SOURCES[0].permalink; input.dispatchEvent(new Event('input'));
+  form.requestSubmit();
+});
+
+const dir = $('#daftar-platform');
+for (const p of PLATFORMS) {
+  dir.append(el('li', {}, el('b', { textContent: p.nama }), el('span', { class: 'meta', textContent: p.aktif ? 'Aktif' : 'Belum tersambung' })));
+}
+</script>
+</body>
+</html>
